@@ -1,0 +1,16 @@
+# Galt: <nome>
+- **ID:** `galt-<slug>`
+- **Missão (uma frase):** <preencha>
+- **Caso recorrente:** <preencha>
+- **Acionamento:** <preencha: cron/evento/pedido>
+- **Entradas e fontes:** <preencha>
+- **Resultado e onde registra:** <preencha>
+- **Papel no cliente:** líder | departamento (<id do departamento>)
+- **Responde a:** <preencha: Galt líder, ou a instância que decide, ex.: Diretoria>
+- **Tipo:** LLM | determinístico | híbrido
+- **Revisão humana:** <preencha: quem e quando>
+- **Parada / escalonamento:** <preencha>
+- **Limites (nunca faz):** <preencha>
+- **Contexto da empresa que lê:** `empresa/` (<arquivos>)
+- **insumos_origem / evidência:** <preencha: venda | onboarding | aprofundamento | process_ai | formulario_processos | entrevista, e o resumo do que sustenta este Galt>
+- **hipotese:** false

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "factory.insumos.v1",
+  "title": "Saída da Factory: insumos com evidência",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["versao", "cliente", "insumos", "empresa", "dores", "processos", "jev", "lacunas"],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,59}$"},
+    "tipo_insumo": {"enum": ["venda", "onboarding", "aprofundamento", "process_ai", "formulario_processos", "entrevista"]},
+    "origem": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/tipo_insumo"}},
+    "texto": {"type": "string", "minLength": 1, "maxLength": 600}
+  },
+  "properties": {
+    "versao": {"const": "factory.insumos.v1"},
+    "cliente": {"type": "string", "minLength": 1},
+    "insumos": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+      "required": ["tipo", "situacao", "fonte"],
+      "properties": {"tipo": {"$ref": "#/$defs/tipo_insumo"}, "situacao": {"enum": ["presente", "ausente", "sem_acesso"]},
+        "fonte": {"type": "string"}, "data": {"type": "string"}}}},
+    "empresa": {"type": "object", "additionalProperties": false, "required": ["sistemas_cliente"],
+      "properties": {"resumo": {"type": "string"}, "sistemas_cliente": {"type": "array", "maxItems": 15, "items": {"type": "string", "maxLength": 60}}}},
+    "dores": {"type": "array", "maxItems": 60, "items": {"type": "object", "additionalProperties": false,
+      "required": ["id", "descricao", "area", "insumos_origem", "evidencia", "hipotese"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "descricao": {"$ref": "#/$defs/texto"}, "area": {"type": "string"},
+        "insumos_origem": {"$ref": "#/$defs/origem"}, "evidencia": {"$ref": "#/$defs/texto"}, "hipotese": {"type": "boolean"},
+        "impacto": {"type": "string"}}}},
+    "processos": {"type": "array", "maxItems": 80, "items": {"type": "object", "additionalProperties": false,
+      "required": ["id", "nome", "area", "descricao", "etapas", "gatilho", "fim", "insumos_origem", "evidencia", "cobertura", "lacunas"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "nome": {"type": "string", "maxLength": 80}, "area": {"type": "string"},
+        "descricao": {"type": "string", "maxLength": 400}, "etapas": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"type": "string"}},
+        "gatilho": {"type": "string"}, "fim": {"type": "string"}, "dores": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "sistemas": {"type": "array", "items": {"type": "string"}}, "insumos_origem": {"$ref": "#/$defs/origem"},
+        "evidencia": {"$ref": "#/$defs/texto"}, "cobertura": {"enum": ["completa no recorte", "parcial", "a validar"]},
+        "lacunas": {"type": "array", "items": {"type": "string"}}}}},
+    "jev": {"type": "object", "additionalProperties": false, "required": ["situacao"],
+      "properties": {"situacao": {"enum": ["usada", "indisponivel", "nao_aplicavel"]}, "cobertura": {"type": "number", "minimum": 0, "maximum": 1},
+        "respostas": {"type": "array", "maxItems": 8, "items": {"type": "object", "additionalProperties": false, "required": ["id", "valor", "confianca"],
+          "properties": {"id": {"pattern": "^Q[1-8]$", "type": "string"}, "valor": {"type": ["string", "null"]},
+            "confianca": {"type": "number", "minimum": 0, "maximum": 1}, "trava_aplicada": {"type": ["string", "null"]}}}}}},
+    "lacunas": {"type": "array", "items": {"type": "string"}}
+  }
+}

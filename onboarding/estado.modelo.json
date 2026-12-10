@@ -1,0 +1,12 @@
+{
+  "versao": 1,
+  "empresa": null,
+  "contexto": null,
+  "modo": null,
+  "passo_atual": 0,
+  "concluido": false,
+  "passos": {},
+  "decisoes": [],
+  "proximos_passos": [],
+  "atualizado_em": null
+}

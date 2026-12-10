@@ -1,0 +1,123 @@
+{
+  "versao": "factory.jev.perguntas.v1",
+  "tipo": "choice",
+  "limites": {
+    "perguntas_por_chamada": 8,
+    "bytes_por_chamada": 32768,
+    "fatia_inicial_bytes": 28672,
+    "fatia_max_bytes": 29696,
+    "max_fatias": 12
+  },
+  "perguntas": [
+    {
+      "id": "Q1",
+      "titulo": "Alavanca de negócio priorizada",
+      "instrucoes": "Qual alavanca de negócio o cliente priorizou nas reuniões?",
+      "opcoes": [
+        "aumentar vendas",
+        "liberar capacidade do time",
+        "reduzir custo",
+        "melhorar o atendimento",
+        "ter controle e visibilidade da gestão",
+        "reduzir erros e retrabalho",
+        "não identificado nas transcrições"
+      ]
+    },
+    {
+      "id": "Q2",
+      "titulo": "Área que opera a rotina",
+      "instrucoes": "Qual área opera a rotina que mais precisa de ajuda?",
+      "opcoes": [
+        "comercial",
+        "atendimento",
+        "financeiro",
+        "operações e produção",
+        "pessoas e RH",
+        "marketing",
+        "estoque e logística",
+        "diretoria e gestão",
+        "não identificado nas transcrições"
+      ]
+    },
+    {
+      "id": "Q3",
+      "titulo": "Mercado ou tipo de empresa",
+      "instrucoes": "Qual é o mercado ou tipo de empresa do cliente?",
+      "opcoes": [
+        "varejo",
+        "indústria",
+        "serviços",
+        "tecnologia e serviços",
+        "saúde",
+        "educação",
+        "agronegócio",
+        "construção e imóveis",
+        "alimentação",
+        "não identificado nas transcrições"
+      ]
+    },
+    {
+      "id": "Q4",
+      "titulo": "Cadência da tarefa recorrente",
+      "instrucoes": "Com que frequência acontece a tarefa recorrente mais citada?",
+      "opcoes": [
+        "várias vezes ao dia",
+        "diária",
+        "semanal",
+        "mensal",
+        "a cada pedido ou evento",
+        "não identificado nas transcrições"
+      ]
+    },
+    {
+      "id": "Q5",
+      "titulo": "Quadro ou cadastro compartilhado",
+      "instrucoes": "A rotina precisa de um quadro ou cadastro compartilhado entre pessoas?",
+      "opcoes": [
+        "sim, com status e histórico",
+        "sim, só um cadastro",
+        "não",
+        "não identificado nas transcrições"
+      ]
+    },
+    {
+      "id": "Q6",
+      "titulo": "De onde vêm os dados hoje",
+      "instrucoes": "De onde vêm hoje os dados dessa rotina?",
+      "opcoes": [
+        "planilha ou arquivo",
+        "sistema já usado (ERP, CRM)",
+        "WhatsApp ou e-mail",
+        "papel ou memória das pessoas",
+        "dado sensível ou ainda sem autorização",
+        "não identificado nas transcrições"
+      ]
+    },
+    {
+      "id": "Q7",
+      "titulo": "Ação automática ou conexão externa",
+      "instrucoes": "A solução precisa agir sozinha ou se conectar a algo externo?",
+      "opcoes": [
+        "conexão com sistema já usado",
+        "enviar mensagens ou avisos",
+        "só ler e montar relatórios",
+        "não precisa",
+        "não identificado nas transcrições"
+      ]
+    },
+    {
+      "id": "Q8",
+      "titulo": "Menor solução que resolve",
+      "instrucoes": "Qual é a menor solução que resolve a dor principal?",
+      "opcoes": [
+        "ajuste de processo sem software novo",
+        "skill pontual de um agente",
+        "agente com rotina e base de conhecimento",
+        "aplicação com tela e dados",
+        "painel só de leitura (dashboard)",
+        "investigar antes de construir",
+        "não identificado nas transcrições"
+      ]
+    }
+  ]
+}

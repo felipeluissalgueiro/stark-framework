@@ -1,0 +1,46 @@
+# Para ativar: mover este arquivo para .github/workflows/verificacoes.yml (exige push com permissão de workflow).
+name: verificacoes
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificacoes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # histórico completo para a varredura
+
+      - name: Varredura de segredos e dados pessoais (árvore + histórico)
+        run: bash scripts/varredura.sh --historico .
+
+      - name: Gitleaks (árvore + histórico)
+        run: |
+          curl -sSL -o /tmp/gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.18.4/gitleaks_8.18.4_linux_x64.tar.gz
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --redact --no-banner
+
+      - name: Links relativos
+        run: python3 scripts/checar_links.py .
+
+      - name: Diagramas Mermaid
+        run: python3 scripts/validar_mermaid.py processos/ templates/ framework/ rotinas/ docs/ galts/ onboarding/
+
+      - name: Exemplo da Factory (opcional: só se a pasta existir)
+        run: |
+          if [ -d factory ]; then python3 factory/scripts/validar_insumos.py factory/exemplos/insumos-exemplo.json; else echo "factory/ ausente: etapa pulada (opcional)"; fi
+
+      - name: Testes dos validadores
+        run: python3 scripts/testes/test_validadores.py
+
+      - name: Testes do onboarding guiado
+        run: python3 scripts/testes/test_proximo_passo.py
+
+      - name: Gate técnico nos modelos
+        run: python3 scripts/gate_tecnico.py --modelos

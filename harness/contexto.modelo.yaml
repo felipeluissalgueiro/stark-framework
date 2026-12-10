@@ -1,0 +1,18 @@
+# Modelo de declaração do harness. Copie para o repo do cliente e preencha.
+# NUNCA coloque valores de credenciais aqui: só os NOMES das variáveis que o harness injeta.
+harness:
+  nome: "<preencha: nome do harness>"
+  modelo_llm: "<preencha: escolha do harness; o template não exige modelo>"
+cliente:
+  id: "<cliente>"
+  pasta_de_trabalho: "rascunho/<cliente>"           # onde o cliente é preenchido antes de o repo dele existir
+  insumos: "rascunho/<cliente>/insumos/"           # documentos do cliente (padrão)
+  insumos_factory: "rascunho/<cliente>/factory-saida/insumos.json"   # opcional: só se a Factory for usada
+credenciais:            # só nomes de variáveis de ambiente
+  jev: JEV_API_KEY      # opcional; sem ela, jev.situacao = "indisponivel"
+  llm: LLM_API_KEY      # se o harness não fornecer o LLM nativamente
+capacidades:            # true/false conforme o harness realmente oferece
+  ler_documentos: false
+  criar_repositorio: false
+  enviar_mensagem: false   # mesmo true, envio só com ordem humana
+fuso: "<preencha: ex.: America/Sao_Paulo>"

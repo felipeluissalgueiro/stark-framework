@@ -1,0 +1,24 @@
+{
+  "versao": "factory.insumos.v1",
+  "cliente": "<cliente>",
+  "insumos": [
+    {"tipo": "onboarding", "situacao": "presente", "fonte": "Transcrição da reunião de onboarding (exemplo fictício)", "data": "2026-01-15"},
+    {"tipo": "venda", "situacao": "ausente", "fonte": "Não recebido"},
+    {"tipo": "aprofundamento", "situacao": "ausente", "fonte": "Ainda não realizado"},
+    {"tipo": "process_ai", "situacao": "sem_acesso", "fonte": "Estudo sem permissão de leitura"},
+    {"tipo": "formulario_processos", "situacao": "presente", "fonte": "Formulário de processos (exemplo fictício)", "data": "2026-01-20"}
+  ],
+  "empresa": {"resumo": "Dados de exemplo.", "sistemas_cliente": ["ERP", "Planilha de pedidos"]},
+  "dores": [
+    {"id": "dor-01", "descricao": "Conferência manual de pedidos atrasa a expedição.", "area": "operações", "insumos_origem": ["onboarding"], "evidencia": "A área de operações relatou que confere cada pedido na planilha antes de liberar.", "hipotese": false}
+  ],
+  "processos": [
+    {"id": "proc-operacoes-01", "nome": "Conferência de pedidos", "area": "operações", "descricao": "Conferir pedidos antes da expedição.",
+     "etapas": ["Recebe o pedido no ERP", "Copia para a planilha", "Confere itens", "Libera para expedição"],
+     "gatilho": "Pedido novo no ERP", "fim": "Pedido liberado para a expedição", "dores": ["dor-01"], "sistemas": ["ERP", "Planilha de pedidos"],
+     "insumos_origem": ["onboarding", "formulario_processos"], "evidencia": "Etapas descritas no formulário e confirmadas no onboarding.",
+     "cobertura": "parcial", "lacunas": ["Tratamento de pedido com divergência não foi descrito."]}
+  ],
+  "jev": {"situacao": "indisponivel"},
+  "lacunas": ["venda: documento ausente", "aprofundamento: documento ausente", "process_ai: sem acesso ao estudo"]
+}
